@@ -1,0 +1,35 @@
+---
+// Palabras marcadas con * se encienden en rojo al llenarse.
+const text = 'Una mezcla *explosiva* entre cultura y humor. Aquí la *ironía* y el *sarcasmo* lo bañan todo. Nos acercamos a esa línea en la que algo, quizá, pueda *ofenderte*. Te vas a reír. Y lo que de verdad queremos es *hacerte* *pensar*.';
+const words = text.split(' ').map((w) => ({ hot: w.startsWith('*'), w: w.replace(/\*/g, '') }));
+---
+<section class="manifesto section" id="manifiesto" data-manifesto>
+  <div class="wrap">
+    <p class="label kicker" data-reveal>Qué es La Caja Roja</p>
+    <p class="m-text">
+      {words.map((x) => <><span class:list={['w', { hot: x.hot }]}>{x.w}</span>{' '}</>)}
+    </p>
+    <div class="m-foot">
+      <p class="m-note" data-reveal>Música, cine, teatro, sociedad e historia: los temas de siempre, mirados desde un sitio incómodo. Dos horas de radio que también se ven en YouTube y en directo en Twitch.</p>
+      <div class="m-stats" data-reveal data-delay="120">
+        <div><b>3</b><span>voces fijas</span></div>
+        <div><b>3</b><span>emisoras</span></div>
+        <div><b>2h</b><span>de directo en Oasis</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .m-text{font-family:var(--display);text-transform:uppercase;font-size:clamp(38px,6.4vw,104px);line-height:.98;letter-spacing:-.005em;max-width:15ch}
+  .w{color:#2e2826;transition:color .25s}
+  .w.lit{color:var(--ink)}
+  .w.hot.lit{color:var(--red)}
+  .m-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end;margin-top:clamp(56px,8vw,110px);padding-top:32px;border-top:1px solid var(--line)}
+  .m-note{max-width:36rem;color:var(--muted)}
+  .m-stats{display:flex;gap:clamp(24px,4vw,56px)}
+  .m-stats div{display:grid;gap:6px}
+  .m-stats b{font-family:var(--display);font-weight:400;font-size:clamp(44px,5vw,72px);line-height:.9;color:var(--ink)}
+  .m-stats span{font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  @media (max-width:800px){.m-foot{grid-template-columns:minmax(0,1fr)}}
+  :global(.no-js) .w{color:var(--ink)}
+</style>

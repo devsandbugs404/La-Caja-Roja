@@ -1,0 +1,100 @@
+---
+import { tapes } from '../data/site';
+const eras = [...new Set(tapes.map((t) => t.era))];
+---
+<section class="arch section" id="archivo" data-arch>
+  <div class="wrap arch-head">
+    <div>
+      <p class="label kicker" data-reveal>Archivo</p>
+      <h2 class="h2" data-reveal>La estantería<br /><em>de casetes.</em></h2>
+    </div>
+    <div class="arch-side" data-reveal data-delay="120">
+      <p>Una selección de programas publicados en sus tres etapas. Arrastra, usa las flechas o pulsa un lomo para sacar la cinta.</p>
+      <div class="eras" role="group" aria-label="Filtrar por etapa">
+        <span class="eras-ind" data-era-ind aria-hidden="true"></span>
+        {eras.map((e) => <button class="era" data-era={e}>{e}</button>)}
+      </div>
+    </div>
+  </div>
+
+  <div class="shelf" data-shelf tabindex="0" aria-roledescription="carrusel" aria-label="Programas de La Caja Roja. Usa las flechas izquierda y derecha.">
+    <div class="shelf-stage" data-shelf-stage>
+      {tapes.map((t, i) => (
+        <div class="tape" data-tape={i} style={`--c:${t.color};--k:${t.ink}`}>
+          <button class="sp" aria-label={`Programa ${t.n}: ${t.title}`} tabindex="-1">
+            <span class="sp-n">{t.n}</span>
+            <span class="sp-t">{t.title}</span>
+            <span class="sp-b">LCR</span>
+          </button>
+          <div class="cv" aria-hidden="true">
+            <div class="cv-top"><span>{t.era}</span><span>{t.date}</span></div>
+            <div class="cv-n display">{t.n}</div>
+            <p class="cv-t display">{t.title}</p>
+            <div class="cv-tags">{t.tags.map((g) => <span>{g}</span>)}</div>
+            <div class="cass">
+              <div class="win"><i class="reel"></i><span class="tapeline"></span><i class="reel"></i></div>
+              <span class="cass-l">La Caja Roja · Lado A</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="ledge" aria-hidden="true"></div>
+  </div>
+
+  <div class="wrap arch-foot">
+    <button class="arr" data-prev aria-label="Programa anterior"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+    <div class="cap" aria-live="polite">
+      <span class="cap-mask"><span class="label" data-cap-meta>—</span></span>
+      <span class="cap-mask"><span class="cap-t display" data-cap-title>—</span></span>
+    </div>
+    <button class="arr" data-next aria-label="Programa siguiente"><svg width="18" height="18" viewBox="0 0 18 18"><path d="m7 3 6 6-6 6" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+  </div>
+  <script type="application/json" data-tapes-json set:html={JSON.stringify(tapes)}></script>
+</section>
+<style>
+  .arch{overflow:hidden}
+  .arch-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end}
+  .arch-side{display:grid;gap:24px;color:var(--muted)}
+  .eras{position:relative;display:inline-flex;justify-self:start;max-width:100%;border:1px solid var(--line);border-radius:999px;padding:4px;flex-wrap:nowrap;background:rgba(11,9,9,.5)}
+  .era{position:relative;z-index:1;white-space:nowrap;padding:10px 16px;min-height:40px;border-radius:999px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color .4s}
+  .era.on{color:#fff}
+  .eras-ind{position:absolute;top:4px;left:0;height:calc(100% - 8px);border-radius:999px;background:var(--red);transition:transform .6s var(--ease),width .6s var(--ease)}
+
+  .shelf{--H:min(52vh,30vw,440px);position:relative;height:calc(var(--H) + 140px);margin-top:clamp(40px,6vw,80px);perspective:2200px;touch-action:pan-y;outline:none;cursor:grab}
+  .shelf:active{cursor:grabbing}
+  .shelf:focus-visible{outline:2px solid var(--red2);outline-offset:-8px}
+  .shelf-stage{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+  .tape{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+  .sp,.cv{position:absolute;height:var(--H);top:calc(var(--H)/-2);backface-visibility:hidden;border-radius:3px;overflow:hidden}
+  .sp::after,.cv::after{content:'';position:absolute;inset:0;background:#000;opacity:var(--shade,0);pointer-events:none}
+  .sp{width:var(--ws);left:calc(var(--ws)/-2);transform:translateZ(calc(var(--d)/2));background:var(--c);color:var(--k);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset -6px 0 10px rgba(0,0,0,.18)}
+  .sp-n{font-family:var(--display);font-size:calc(var(--ws)*.42);line-height:1}
+  .sp-t{flex:1;margin:10px 0;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);text-transform:uppercase;font-size:calc(var(--ws)*.34);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:100%}
+  .sp-b{font:600 calc(var(--ws)*.2)/1 var(--mono);letter-spacing:.05em;border:1px solid currentColor;padding:3px 2px;border-radius:2px}
+  .cv{width:var(--d);left:calc(var(--d)/-2);transform:rotateY(90deg) translateZ(calc(var(--ws)/2));background:var(--c);color:var(--k);display:flex;flex-direction:column;padding:calc(var(--d)*.07);gap:calc(var(--d)*.03);box-shadow:0 30px 60px -28px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.1)}
+  .cv-top{display:flex;justify-content:space-between;font:600 calc(var(--d)*.04)/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.75;padding-bottom:calc(var(--d)*.03);border-bottom:1px solid currentColor}
+  .cv-n{font-size:calc(var(--d)*.36);line-height:.8;margin-top:calc(var(--d)*.02)}
+  .cv-t{font-size:calc(var(--d)*.085);line-height:.98}
+  .cv-tags{display:flex;flex-wrap:wrap;gap:4px}
+  .cv-tags span{font:600 calc(var(--d)*.032)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;padding:4px 6px;border-radius:99px}
+  .cass{margin-top:auto;border-radius:calc(var(--d)*.03);background:rgba(0,0,0,.82);padding:calc(var(--d)*.04);display:grid;gap:calc(var(--d)*.03)}
+  .win{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#2a2321;border-radius:99px;padding:calc(var(--d)*.025) calc(var(--d)*.05)}
+  .reel{width:calc(var(--d)*.13);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0b0909 22%,transparent 23%),conic-gradient(#f3ece2 0 10%,#6d5f57 0 33%,#f3ece2 0 43%,#6d5f57 0 66%,#f3ece2 0 76%,#6d5f57 0);flex:none}
+  .tape.active .reel{animation:spin 1.6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .tapeline{flex:1;height:calc(var(--d)*.06);background:#4a2f22;border-radius:2px}
+  .cass-l{font:600 calc(var(--d)*.03)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f3ece2;text-align:center}
+  .ledge{position:absolute;left:0;right:0;top:calc(50% + var(--H)/2 + 8px);height:14px;background:linear-gradient(180deg,#2a211f,#0e0b0a);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+
+  .arch-foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px;margin-top:20px}
+  .arr{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .25s,border-color .25s}
+  .arr:hover{background:var(--red);border-color:var(--red)}
+  .cap{display:grid;justify-items:center;gap:8px;text-align:center}
+  .cap-mask{display:block;overflow:hidden}
+  .cap-mask>*{display:block;transition:transform .55s var(--ease)}
+  .cap.swap .cap-mask>*{transform:translateY(110%);transition:none}
+  .cap-t{font-size:clamp(26px,3.4vw,48px);line-height:1}
+  @media (max-width:800px){.arch-head{grid-template-columns:minmax(0,1fr)}.shelf{--H:min(60vw,46svh)}}
+  @media (max-width:420px){.era{padding:10px 11px;font-size:10.5px;letter-spacing:.06em}}
+</style>

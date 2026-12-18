@@ -1,0 +1,107 @@
+---
+import { stations } from '../data/site';
+const ticks = Array.from({ length: 101 });
+const nums = ['80', '84', '88', '92', '96', '100', '104', '108'];
+---
+<section class="dial-sec" id="trayectoria" data-dial style={`--n:${stations.length}`}>
+  <div class="dial-pin">
+    <div class="noise" data-noise aria-hidden="true"></div>
+    <div class="wrap dial-wrap">
+      <div class="dial-head">
+        <p class="label kicker">Trayectoria</p>
+        <h2 class="h2">De emisora<br /><em>en emisora.</em></h2>
+      </div>
+
+      <div class="cards">
+        {stations.map((s, i) => (
+          <article class="card" data-card={i} aria-hidden={i ? 'true' : 'false'}>
+            <div class="card-top">
+              <span class="label">{String(i + 1).padStart(2, '0')} / {String(stations.length).padStart(2, '0')}</span>
+              <span class="label card-years">{s.years}</span>
+            </div>
+            <p class="card-freq display">{s.freq}</p>
+            <h3 class="card-name">{s.name}</h3>
+            <p class="card-sub label">{s.sub}</p>
+            <p class="card-text">{s.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="radio">
+        <div class="glass">
+          <div class="scale" aria-hidden="true">
+            <div class="ticks">{ticks.map((_, i) => <i class:list={{ big: i % 10 === 0, mid: i % 5 === 0 }}></i>)}</div>
+            <div class="nums">{nums.map((n) => <span>{n}</span>)}</div>
+            {stations.map((s, i) => <span class="mark" data-mark={i} style={`left:${s.dial}%`}><b>{s.name}</b></span>)}
+          </div>
+          <div class="needle" data-needle aria-hidden="true"><i></i></div>
+        </div>
+        <div class="radio-bot">
+          <span class="label">Señal</span>
+          <span class="signal" aria-hidden="true">{Array.from({ length: 5 }).map((_, i) => <i style={`--h:${(i + 1) * 20}%`}></i>)}</span>
+          <span class="label radio-read">Sintonía <b data-read>—</b></span>
+          <span class="knobbig" data-knob aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .dial-sec{position:relative;height:calc(var(--n) * 110vh + 60vh)}
+  .dial-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;align-items:center;background:linear-gradient(180deg,rgba(11,9,9,.35),rgba(11,9,9,.6))}
+  .noise{position:absolute;inset:0;opacity:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:static .25s steps(4) infinite;mix-blend-mode:screen}
+  @keyframes static{0%{background-position:0 0}25%{background-position:-40px 30px}50%{background-position:60px -20px}75%{background-position:-20px -50px}}
+  .dial-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:28px 48px;height:100%;padding-block:100px 36px}
+  .dial-head{grid-column:1}
+  .dial-head .h2{font-size:clamp(44px,6.5vw,104px)}
+  .cards{grid-column:2;grid-row:1 / span 2;position:relative;align-self:center;min-height:340px}
+  .card{position:absolute;inset:0;display:grid;align-content:start;gap:12px;opacity:0;transform:translateY(30px);filter:blur(8px);transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s}
+  .card.on{opacity:1;transform:none;filter:none}
+  .card-top{display:flex;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .card-years{color:var(--red2)}
+  .card-freq{font-size:clamp(56px,7vw,112px);color:var(--red);line-height:.88;margin-top:8px}
+  .card-name{font:600 clamp(22px,2.2vw,30px)/1.1 var(--sans);letter-spacing:-.02em}
+  .card-text{color:var(--muted);max-width:34rem}
+  .radio{grid-column:1 / -1;align-self:end;border-radius:22px;padding:16px;background:linear-gradient(180deg,#2a211f,#171211);border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+  .glass{position:relative;height:clamp(120px,14vw,160px);border-radius:12px;background:linear-gradient(180deg,#f2e7d6,#e2d3bd);overflow:hidden;box-shadow:inset 0 6px 18px rgba(0,0,0,.35)}
+  .glass::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 40%,rgba(0,0,0,.06));pointer-events:none}
+  .scale{position:absolute;inset:0 4%}
+  .ticks{position:absolute;left:0;right:0;top:14px;display:flex;justify-content:space-between;align-items:flex-start}
+  .ticks i{width:1px;height:10px;background:#2b1f1c}
+  .ticks i.mid{height:18px}.ticks i.big{height:28px;width:2px}
+  .nums{position:absolute;left:0;right:0;top:48px;display:flex;justify-content:space-between;font-family:var(--display);font-size:clamp(16px,2vw,26px);color:#1b1311}
+  .nums span{width:0;display:flex;justify-content:center}
+  .mark{position:absolute;bottom:12px;transform:translateX(-50%);display:grid;justify-items:center;gap:6px}
+  .mark::before{content:'';width:8px;height:8px;border-radius:50%;background:#7b6a60;transition:background .3s,box-shadow .3s}
+  .mark b{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#5a4a42;white-space:nowrap;transition:color .3s}
+  .mark.on::before{background:var(--red);box-shadow:0 0 10px var(--red)}
+  .mark.on b{color:#b4150e}
+  .needle{position:absolute;top:0;bottom:0;left:4%;width:0;will-change:transform}
+  .needle i{position:absolute;top:-10px;bottom:-10px;left:-1.5px;width:3px;background:var(--red);box-shadow:0 0 14px rgba(225,37,27,.9)}
+  .radio-bot{display:flex;align-items:center;gap:16px;padding:14px 6px 2px}
+  .signal{display:flex;align-items:flex-end;gap:3px;height:18px}
+  .signal i{width:5px;height:var(--h);background:#3a2b28;border-radius:1px;transition:background .2s}
+  .signal i.on{background:var(--red2)}
+  .radio-read{margin-left:auto}
+  .radio-read b{color:var(--ink);font-weight:500}
+  .knobbig{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a4c48,#1c1615 70%);box-shadow:0 6px 12px rgba(0,0,0,.6);position:relative}
+  .knobbig i{position:absolute;left:50%;top:5px;width:3px;height:14px;margin-left:-1.5px;border-radius:2px;background:var(--red2)}
+  @media (max-width:900px){
+    /* móvil: sin pin; la radio se queda fija arriba y las emisoras pasan por debajo */
+    .dial-sec{height:auto;padding-block:96px 40px}
+    .dial-pin{position:relative;height:auto;overflow:visible;display:block;background:none}
+    .noise{position:fixed;inset:0}
+    .dial-wrap{display:flex;flex-direction:column;height:auto;padding-block:0;gap:28px}
+    .radio{position:sticky;top:76px;z-index:3;order:2;padding:10px}
+    .glass{height:96px}.nums{top:38px;font-size:15px}.ticks{top:10px}
+    .cards{order:3;min-height:0;display:grid;gap:18vh;padding-block:8vh 10vh}
+    .card{position:relative;inset:auto;opacity:.35;transform:none;filter:none;padding:22px;border-radius:20px;background:rgba(20,16,16,.82);border:1px solid var(--line)}
+    .card.on{opacity:1;border-color:rgba(255,59,48,.35)}
+    .card-freq{font-size:clamp(48px,15vw,72px)}
+    .mark b{font-size:8.5px}
+    .dial-head .h2{font-size:clamp(40px,11vw,64px)}
+    .radio-bot{padding-top:10px}
+  }
+  @media (max-height:720px) and (min-width:901px){.card-freq{font-size:64px}.dial-head .h2{font-size:56px}}
+  :global(.no-js) .dial-sec{height:auto}:global(.no-js) .dial-pin{position:relative;height:auto}:global(.no-js) .card{position:relative;opacity:1;transform:none;filter:none;margin-bottom:40px}
+</style>

@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { sources } from '../../data/site';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const base = import.meta.env.BASE_URL;
+const date = post.data.date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={post.data.title} description={post.data.description} type="article" published={post.data.date}>
+  <article class="post">
+    <div class="progress" aria-hidden="true"><i data-progress></i></div>
+    <header class="wrap post-h">
+      <a class="label back" href={`${base}blog/`}>← Blog</a>
+      <div class="post-meta"><span class="tag">{post.data.tag}</span><span class="label">{date}</span></div>
+      <h1 class="display">{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+    </header>
+    <div class="wrap"><div class="prose"><Content /></div></div>
+    <aside class="wrap src">
+      <span class="label">Fuentes</span>
+      <ul>{sources.map((s) => <li><a href={s.u} target="_blank" rel="noopener">{s.t} ↗</a></li>)}</ul>
+    </aside>
+  </article>
+</Base>
+<style>
+  .progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:85}
+  .progress i{display:block;height:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+  .post-h{padding-top:clamp(140px,15vw,190px);max-width:1000px}
+  .back{text-decoration:none;display:inline-block;margin-bottom:36px}
+  .back:hover{color:var(--ink)}
+  .post-meta{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .tag{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:#fff;padding:6px 9px;border-radius:5px}
+  .post-h h1{font-size:clamp(46px,7vw,104px);line-height:.92}
+  .lede{color:var(--muted);font-size:clamp(18px,1.6vw,22px);margin-top:28px;max-width:40rem}
+  .prose{max-width:44rem;margin:64px auto 0;font-size:18px;line-height:1.7}
+  .prose :global(h2){font-family:var(--display);text-transform:uppercase;font-size:clamp(30px,3.4vw,44px);line-height:1;margin:56px 0 18px;color:var(--ink)}
+  .prose :global(p),.prose :global(ul){margin:0 0 20px;color:#d6ccc2}
+  .prose :global(strong){color:var(--ink)}
+  .prose :global(em){color:var(--red2);font-style:normal}
+  .prose :global(a){color:var(--red2);text-underline-offset:3px}
+  .prose :global(li){margin-bottom:8px}
+  .prose :global(li::marker){color:var(--red)}
+  .src{max-width:44rem;margin:72px auto 140px;padding-top:28px;border-top:1px solid var(--line)}
+  .src ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;font-size:15px}
+  .src a{color:var(--muted);text-decoration:none}.src a:hover{color:var(--ink)}
+</style>
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-progress]');
+  const upd = () => { const h = document.documentElement; const p = h.scrollTop / Math.max(1, h.scrollHeight - innerHeight); if (bar) bar.style.transform = `scaleX(${p})`; };
+  addEventListener('scroll', upd, { passive: true }); upd();
+</script>

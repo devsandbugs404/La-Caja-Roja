@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site, socials } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;          // ruta dentro de /public
+  type?: 'website' | 'article';
+  published?: Date;
+}
+const { title, description = site.description, image = 'img/og-image.jpg', type = 'website', published } = Astro.props;
+const fullTitle = title ? `${title} · La Caja Roja` : 'La Caja Roja · Cultura y humor desde Salamanca';
+const base = import.meta.env.BASE_URL;
+const siteUrl = Astro.site ?? new URL(site.url);
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = new URL(image, siteUrl).href;
+const logoUrl = new URL('img/logo-512.png', siteUrl).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'RadioSeries',
+      '@id': `${siteUrl.href}#programa`,
+      name: 'La Caja Roja',
+      description: site.description,
+      url: siteUrl.href,
+      image: ogImage,
+      inLanguage: 'es-ES',
+      genre: ['Cultura', 'Humor', 'Podcast'],
+      actor: ['Julia Perelétegui', 'Óscar Pérez', 'Ignacio Vicente'].map((name) => ({ '@type': 'Person', name })),
+      productionCompany: { '@type': 'RadioStation', name: site.station, address: { '@type': 'PostalAddress', addressLocality: 'Salamanca', addressCountry: 'ES' } },
+      sameAs: socials.slice(0, 4).map((s) => s.url),
+    },
+    { '@type': 'Organization', '@id': `${siteUrl.href}#org`, name: 'La Caja Roja', url: siteUrl.href, logo: logoUrl, sameAs: socials.slice(0, 4).map((s) => s.url) },
+    { '@type': 'WebSite', name: 'La Caja Roja', url: siteUrl.href, inLanguage: 'es-ES' },
+  ],
+};
+---
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <style is:inline>html,body{background:#0b0909}</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="claude:search" content="Web informativa del programa de radio y podcast La Caja Roja, de Salamanca: quiénes son, su trayectoria por Arenisca FM, Radio Oasis y Vive! Radio, archivo de programas y enlaces a YouTube, Twitch, Spotify e Instagram. Estética de estudio de radio en negro y rojo con animaciones de dial, casetes y mesa de mezclas." />
+    <meta name="description" content={description} />
+    <meta name="author" content="La Caja Roja" />
+    <meta name="keywords" content="La Caja Roja, podcast, radio, Salamanca, Vive! Radio, Radio Oasis, Arenisca FM, humor, cultura, Julia Perelétegui, Óscar Pérez, Ignacio Vicente" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0b0909" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="La Caja Roja" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo de La Caja Roja con Julia, Óscar e Ignacio" />
+    <meta property="og:logo" content={logoUrl} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Logo de La Caja Roja con Julia, Óscar e Ignacio" />
+
+    <!-- Iconos -->
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${base}img/favicon-32.png`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${base}img/apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}site.webmanifest`} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      document.documentElement.classList.replace('no-js','js');
+      // Modo ligero: equipos modestos o ahorro de datos reciben menos efectos
+      (function(){var n=navigator,c=n.connection||{};var lite=(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(n.deviceMemory&&n.deviceMemory<=4)||c.saveData||matchMedia('(max-width:700px)').matches;if(lite)document.documentElement.classList.add('lite');})();
+    </script>
+  </head>
+  <body>
+    <div class="wall" aria-hidden="true"><div class="wall-light"></div></div>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <Nav />
+    <main id="contenido"><slot /></main>
+    <Footer />
+    <div class="grain" aria-hidden="true"></div>
+    <script>import '../scripts/common';</script>
+  </body>
+</html>
+<style is:global>
+  .skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--red);color:#fff;padding:10px 16px;border-radius:999px;text-decoration:none}
+  .skip:focus{top:12px}
+</style>

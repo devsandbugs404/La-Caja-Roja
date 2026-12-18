@@ -1,0 +1,110 @@
+---
+import { hosts } from '../data/site';
+const base = import.meta.env.BASE_URL;
+---
+<section class="hosts section" id="quienes" data-hosts>
+  <div class="wrap">
+    <div class="h-head">
+      <div>
+        <p class="label kicker" data-reveal>Quiénes son</p>
+        <h2 class="h2" data-reveal>Tres voces,<br /><em>una caja.</em></h2>
+      </div>
+      <p class="h-intro" data-reveal data-delay="120">Julia Perelétegui, Óscar Pérez e Ignacio Vicente. Llevan juntos el programa desde sus temporadas en Arenisca FM, han hecho de los domingos de Radio Oasis una cita fija y ahora suenan en Vive! Radio. Sube un fader para conocerlos.</p>
+    </div>
+
+    <div class="desk" data-reveal>
+      <div class="desk-top">
+        <span class="label">Mesa · La Caja Roja</span>
+        <span class="desk-leds"><i></i><i></i><i></i></span>
+        <span class="label desk-mon">Monitor <b data-desk-name>Todos</b></span>
+      </div>
+      <div class="desk-body">
+        <div class="strips" role="tablist" aria-label="Presentadores">
+          {hosts.map((h, i) => (
+            <button class="strip" role="tab" aria-selected="false" aria-controls="host-panel" data-strip={i} data-hot="SOLO" style={`--lvl:${h.level}`}>
+              <span class="ch">{h.channel}</span>
+              <span class="knob" aria-hidden="true"><i></i></span>
+              <span class="knob sm" aria-hidden="true"><i></i></span>
+              <span class="vu" aria-hidden="true">{Array.from({ length: 14 }).map(() => <b></b>)}</span>
+              <span class="fader" aria-hidden="true"><span class="cap"></span></span>
+              <span class="nm">{h.first}</span>
+              <span class="solo">Solo</span>
+            </button>
+          ))}
+          <div class="strip master" aria-hidden="true">
+            <span class="ch">Master</span>
+            <span class="vu big">{Array.from({ length: 14 }).map(() => <b></b>)}</span>
+            <span class="vu big">{Array.from({ length: 14 }).map(() => <b></b>)}</span>
+          </div>
+        </div>
+        <div class="panel" id="host-panel" role="tabpanel" aria-live="polite">
+          <div class="screen">
+            <img src={`${base}img/lacajaroja-portada.jpg`} alt="" width="350" height="350" loading="lazy" />
+            <span class="screen-scan"></span>
+          </div>
+          <div class="panel-txt">
+            <span class="label" data-p-role>En antena</span>
+            <h3 class="display" data-p-name>Julia · Óscar · Ignacio</h3>
+            <p data-p-note>El trío que pone la voz a La Caja Roja. Cada uno con su canal, los tres en el mismo máster: cuando suenan juntos es cuando el programa se desmadra.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-hosts-json set:html={JSON.stringify(hosts)}></script>
+</section>
+<style>
+  .h-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:clamp(48px,6vw,80px)}
+  .h-intro{color:var(--muted);max-width:32rem}
+  .desk{border-radius:28px;background:linear-gradient(180deg,#1b1615,#110d0d);border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
+  .desk-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);background:#0f0c0b}
+  .desk-leds{display:flex;gap:6px}.desk-leds i{width:7px;height:7px;border-radius:50%;background:#3a2422}.desk-leds i:first-child{background:var(--red2);box-shadow:0 0 8px var(--red2)}
+  .desk-mon b{color:var(--red2);font-weight:500}
+  .desk-body{display:grid;grid-template-columns:auto minmax(0,1fr)}
+  .strips{display:flex;gap:2px;padding:20px;background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,255,255,.015) 3px 4px)}
+  .strip{position:relative;width:96px;display:grid;justify-items:center;gap:14px;padding:16px 8px 18px;border-radius:14px;background:#181312;border:1px solid rgba(255,255,255,.04);transition:background .3s,border-color .3s}
+  .strip:hover,.strip[aria-selected=true]{background:#221917;border-color:rgba(255,59,48,.35)}
+  .ch{font:500 10px/1 var(--mono);letter-spacing:.16em;color:var(--muted)}
+  .knob{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4b403d,#1c1615 70%);box-shadow:0 4px 8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);position:relative;transform:rotate(calc(var(--lvl)*240deg - 120deg));transition:transform .6s var(--ease)}
+  .knob.sm{width:28px;height:28px;transform:rotate(calc(var(--lvl)*-200deg + 60deg))}
+  .knob i{position:absolute;left:50%;top:4px;width:2px;height:30%;margin-left:-1px;background:var(--ink);border-radius:2px}
+  .strip:hover .knob,.strip[aria-selected=true] .knob{transform:rotate(110deg)}
+  .vu{display:flex;flex-direction:column-reverse;gap:2px;width:12px}
+  .vu b{height:5px;border-radius:1px;background:#2a2120;transition:background .06s}
+  .vu b.on{background:#d9cbbd}
+  .vu b.on.hi{background:var(--red2);box-shadow:0 0 6px var(--red2)}
+  .vu.big{width:14px}
+  .fader{position:relative;width:6px;height:150px;border-radius:3px;background:#070505;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+  .fader::before{content:'';position:absolute;left:-14px;right:-14px;top:0;bottom:0;background:repeating-linear-gradient(180deg,rgba(243,236,226,.18) 0 1px,transparent 1px 15px);clip-path:polygon(0 0,8px 0,8px 100%,0 100%,0 0,100% 0,100% 100%,calc(100% - 8px) 100%,calc(100% - 8px) 0,100% 0)}
+  .cap{position:absolute;left:50%;width:42px;height:22px;margin-left:-21px;border-radius:4px;background:linear-gradient(180deg,#efe6da,#b9ab9c);box-shadow:0 6px 10px rgba(0,0,0,.6);bottom:calc(var(--lvl)*(100% - 22px) * .6);transition:bottom .7s var(--ease)}
+  .cap::after{content:'';position:absolute;left:4px;right:4px;top:10px;height:2px;background:#0b0909}
+  .strip:hover .cap,.strip[aria-selected=true] .cap{bottom:calc(100% - 22px)}
+  .strip[aria-selected=true] .cap{background:linear-gradient(180deg,#ff5a4c,#c21a12)}
+  .nm{font-family:var(--display);text-transform:uppercase;font-size:19px;line-height:1;letter-spacing:.01em}
+  .solo{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:6px 8px;border-radius:4px;background:#2b2220;color:var(--muted)}
+  .strip[aria-selected=true] .solo{background:var(--red);color:#fff}
+  .master{width:76px;grid-template-rows:auto 1fr;grid-auto-flow:column;align-content:start}
+  .master .ch{grid-column:span 2}
+  .master{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:14px 6px}
+  .master .ch{width:100%;text-align:center}
+  .panel{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;padding:clamp(24px,3vw,44px);border-left:1px solid var(--line)}
+  .screen{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 5px #0b0909,0 0 0 6px rgba(255,255,255,.1)}
+  .screen img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),object-position .8s var(--ease),filter .5s}
+  .screen-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 2px,transparent 2px 4px);pointer-events:none}
+  .panel[data-sel] .screen img{transform:scale(1.06);filter:contrast(1.1) saturate(1.2)}
+  .panel-txt{display:grid;gap:14px}
+  .panel-txt h3{font-size:clamp(34px,4.2vw,64px);line-height:.92}
+  .panel-txt p{color:var(--muted);max-width:30rem}
+  .panel-txt [data-p-role]{color:var(--red2)}
+  .panel.swap .panel-txt>*{animation:swap .6s var(--ease) both}
+  .panel.swap .panel-txt>*:nth-child(2){animation-delay:.05s}.panel.swap .panel-txt>*:nth-child(3){animation-delay:.1s}
+  @keyframes swap{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}
+  @media (max-width:1080px){.desk-body{grid-template-columns:minmax(0,1fr)}.panel{border-left:0;border-top:1px solid var(--line)}.strips{justify-content:center}}
+  @media (max-width:800px){.h-head{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:560px){
+    .strip{width:auto;flex:1;padding-inline:4px;gap:12px}.master{display:none}.strips{padding:12px;gap:4px}
+    .fader{height:110px}.knob.sm{display:none}.nm{font-size:16px}
+    .panel{grid-template-columns:minmax(0,1fr)}.screen{max-width:220px}
+    .desk-mon{display:none}
+  }
+</style>

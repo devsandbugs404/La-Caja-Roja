@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Blog" description="Historias, guías y notas de cabina sobre La Caja Roja, el programa de cultura y humor de Salamanca.">
+  <section class="bl section">
+    <div class="wrap">
+      <p class="label kicker">Blog</p>
+      <h1 class="h2 bl-t">Notas<br /><em>de cabina.</em></h1>
+      <p class="bl-sub">Quiénes son, de dónde vienen y dónde escucharlos. Todo lo que hay que saber sobre La Caja Roja.</p>
+      <div class="bl-grid">{posts.map((p) => <PostCard post={p} />)}</div>
+    </div>
+  </section>
+</Base>
+<style>
+  .bl{padding-top:clamp(140px,16vw,200px)}
+  .bl-t{font-size:clamp(64px,11vw,170px)}
+  .bl-sub{color:var(--muted);max-width:34rem;margin:24px 0 56px}
+  .bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  @media (max-width:900px){.bl-grid{grid-template-columns:minmax(0,1fr)}}
+</style>

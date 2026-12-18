@@ -1,0 +1,58 @@
+---
+import { socials } from '../data/site';
+const icons: Record<string, string> = {
+  youtube: '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3Z" fill="currentColor"/>',
+  twitch: '<path d="M4 3 3 6v13h4v2h2.5l2-2H15l5-5V3Zm14 10-3 3h-3.5l-2 2v-2H6V5h12Zm-3-6h-2v5h2Zm-5 0H8v5h2Z" fill="currentColor"/>',
+  spotify: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.6.6 0 0 1-.9.2c-2.4-1.5-5.4-1.8-8.9-1a.6.6 0 1 1-.3-1.2c3.9-.9 7.2-.5 9.9 1.1.3.2.4.6.2.9Zm1.2-2.7a.8.8 0 0 1-1 .3c-2.7-1.7-6.9-2.2-10.2-1.2a.8.8 0 1 1-.4-1.5c3.7-1.1 8.4-.6 11.4 1.3.4.2.5.7.2 1.1Zm.1-2.8C14.7 9 9.4 8.8 6.3 9.7a.9.9 0 1 1-.5-1.8c3.5-1 9.4-.8 13.1 1.4a.9.9 0 0 1-1 1.6Z" fill="currentColor"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/>',
+  ivoox: '<path d="M12 3a9 9 0 0 0-9 9v4a3 3 0 0 0 3 3h1v-7H5a7 7 0 0 1 14 0h-2v7h1a3 3 0 0 0 3-3v-4a9 9 0 0 0-9-9Z" fill="currentColor"/>',
+  vive: '<path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-6.4-3.4 1.4 1.4a7 7 0 0 0 0 10L5.6 18.4a9 9 0 0 1 0-12.8Zm12.8 0a9 9 0 0 1 0 12.8L17 17a7 7 0 0 0 0-10Z" fill="currentColor"/>',
+};
+---
+<section class="pre section" id="redes" data-presets>
+  <div class="wrap">
+    <div class="pre-head">
+      <p class="label kicker" data-reveal>Redes</p>
+      <h2 class="h2" data-reveal>Presintoniza<br /><em>la caja.</em></h2>
+    </div>
+    <div class="unit" data-reveal>
+      <div class="lcd-row">
+        <span class="lcd-n" data-lcd-n>—</span>
+        <div class="lcd"><span data-lcd>Elige una presintonía · La Caja Roja en todas partes</span></div>
+        <span class="lcd-st label">ST · FM</span>
+      </div>
+      <div class="keys">
+        {socials.map((s, i) => (
+          <a class="key" href={s.url} target="_blank" rel="noopener" data-preset={`${s.label} · ${s.handle}`} data-n={`P${i + 1}`} data-hot={s.cta.toUpperCase().slice(0, 7)}>
+            <span class="key-n">{i + 1}</span>
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" set:html={icons[s.id]}></svg>
+            <span class="key-l">{s.label}</span>
+            <span class="key-h">{s.handle}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .pre-head{margin-bottom:clamp(40px,5vw,64px)}
+  .unit{border-radius:28px;padding:clamp(16px,2.4vw,28px);background:linear-gradient(180deg,#221b1a,#120e0d);border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+  .lcd-row{display:flex;align-items:center;gap:14px;margin-bottom:clamp(16px,2vw,24px)}
+  .lcd{flex:1;height:64px;border-radius:10px;background:#1d0907;box-shadow:inset 0 3px 12px rgba(0,0,0,.7);overflow:hidden;display:flex;align-items:center;padding-inline:18px;position:relative}
+  .lcd::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);pointer-events:none}
+  .lcd span{font:500 clamp(14px,1.6vw,20px)/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red2);text-shadow:0 0 10px rgba(255,59,48,.7);white-space:nowrap}
+  .lcd span.run{animation:type .5s steps(18)}
+  @keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .lcd-n{font-family:var(--display);font-size:34px;color:var(--red2);width:56px;text-align:center;text-shadow:0 0 10px rgba(255,59,48,.6)}
+  .keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+  .key{position:relative;display:grid;gap:8px;align-content:end;min-height:170px;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(180deg,#3a302d,#241d1b);box-shadow:0 8px 0 #0c0908,0 12px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .15s var(--ease2),box-shadow .15s,background .3s}
+  .key:hover{background:linear-gradient(180deg,#ef3a2c,#b9170f)}
+  .key:active{transform:translateY(6px);box-shadow:0 2px 0 #0c0908,0 4px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
+  .key-n{position:absolute;top:12px;left:14px;font-family:var(--display);font-size:28px;color:rgba(243,236,226,.3)}
+  .key svg{position:absolute;top:14px;right:14px;color:var(--ink)}
+  .key-l{font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,1.8vw,28px);line-height:1}
+  .key-h{font:500 11px/1.3 var(--mono);color:rgba(243,236,226,.6);word-break:break-word}
+  .key:hover .key-h,.key:hover .key-n{color:rgba(255,255,255,.85)}
+  @media (max-width:1000px){.keys{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:520px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.key{min-height:140px}.lcd-st{display:none}}
+</style>

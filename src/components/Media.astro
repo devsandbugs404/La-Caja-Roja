@@ -1,0 +1,78 @@
+---
+import { socials, youtube } from '../data/site';
+const base = import.meta.env.BASE_URL;
+const yt = socials.find((s) => s.id === 'youtube')!;
+const tw = socials.find((s) => s.id === 'twitch')!;
+const sp = socials.find((s) => s.id === 'spotify')!;
+---
+<section class="media section" id="escuchar">
+  <div class="wrap">
+    <div class="me-head">
+      <p class="label kicker" data-reveal>Ver y escuchar</p>
+      <h2 class="h2" data-reveal>Dale al <em>play.</em></h2>
+    </div>
+    <div class="me-grid">
+      <article class="yt" data-reveal>
+        <button class="facade" data-embed={`https://www.youtube-nocookie.com/embed/videoseries?list=${youtube.uploads}`} data-title="Últimos vídeos de La Caja Roja en YouTube" data-hot="PLAY">
+          <img src={`${base}img/lacajaroja-portada.jpg`} alt="" width="350" height="350" loading="lazy" />
+          <span class="facade-shade"></span>
+          <span class="play"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M9 5v20l17-10z" fill="currentColor"/></svg></span>
+          <span class="facade-txt"><span class="label">YouTube · últimos vídeos</span><span class="display">Todos los programas en vídeo</span></span>
+        </button>
+        <div class="row">
+          <p>El canal <b>{yt.handle}</b> recoge los programas completos y los cortes. Se carga al pulsar.</p>
+          <a class="btn btn-red" href={yt.url} target="_blank" rel="noopener">Abrir canal <span class="dot"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></span></a>
+        </div>
+      </article>
+
+      <div class="side">
+        <article class="mini sp" data-reveal data-delay="100">
+          <button class="facade small" data-embed="https://open.spotify.com/embed/show/2yjVjN2ql4iZFKh1wKaOHJ?theme=0" data-title="La Caja Roja en Spotify" data-hot="OÍR">
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="facade-txt"><span class="label">Spotify · podcast</span><span class="display">Cargar reproductor</span></span>
+          </button>
+          <a class="mini-link" href={sp.url} target="_blank" rel="noopener">Escuchar en Spotify ↗</a>
+        </article>
+        <a class="mini tw" href={tw.url} target="_blank" rel="noopener" data-reveal data-delay="180" data-hot="LIVE">
+          <span class="live"><i></i>Directos</span>
+          <span class="display">Twitch</span>
+          <span class="label">{tw.handle}</span>
+          <span class="mini-txt">Síguelos para enterarte cuando abren la caja en directo y comentar con ellos en el chat.</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .me-head{margin-bottom:clamp(40px,5vw,64px)}
+  .me-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+  .facade{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;text-align:left}
+  .facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(2px) saturate(1.2);transform:scale(1.15);transition:transform .9s var(--ease)}
+  .facade:hover img{transform:scale(1.22)}
+  .facade-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,9,9,.1),rgba(11,9,9,.85)),repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px)}
+  .play{position:absolute;left:50%;top:44%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;padding-left:5px;box-shadow:0 0 0 0 rgba(225,37,27,.5);transition:transform .4s var(--ease)}
+  .facade:hover .play{transform:scale(1.08);box-shadow:0 0 0 14px rgba(225,37,27,.18)}
+  .facade-txt{position:absolute;left:24px;bottom:22px;right:24px;display:grid;gap:8px}
+  .facade-txt .display{font-size:clamp(26px,3vw,44px)}
+  .yt :global(iframe),.mini :global(iframe){width:100%;aspect-ratio:16/9;border:0;border-radius:24px;display:block;background:#000}
+  .sp :global(iframe){aspect-ratio:auto;height:232px;border-radius:18px}
+  .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;color:var(--muted)}
+  .row b{color:var(--ink);font-weight:600}
+  .side{display:grid;gap:20px;grid-template-rows:auto 1fr}
+  .mini{border-radius:24px;border:1px solid var(--line);background:var(--bg2);padding:16px;display:grid;gap:12px;text-decoration:none}
+  .facade.small{aspect-ratio:auto;height:180px;border-radius:16px;background:linear-gradient(135deg,#1a1210,#2b0f0c)}
+  .eq{position:absolute;right:20px;top:20px;display:flex;gap:4px;align-items:flex-end;height:44px}
+  .eq i{width:7px;background:var(--red2);border-radius:2px;animation:eq 1s ease-in-out infinite alternate}
+  .eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.7s}.eq i:nth-child(4){animation-delay:-.2s}.eq i:nth-child(5){animation-delay:-.55s}
+  @keyframes eq{from{height:15%}to{height:100%}}
+  .mini-link{font:500 14px var(--sans);color:var(--muted);text-decoration:none;padding:4px 6px}
+  .mini-link:hover{color:var(--ink)}
+  .tw{padding:28px;align-content:end;background:radial-gradient(500px circle at 100% 0%,rgba(225,37,27,.25),transparent 60%),var(--bg2);transition:transform .4s var(--ease),border-color .3s}
+  .tw:hover{transform:translateY(-4px);border-color:rgba(255,59,48,.4)}
+  .tw .display{font-size:clamp(48px,5vw,80px);line-height:.9}
+  .mini-txt{color:var(--muted);font-size:15px}
+  .live{justify-self:start;display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--red);color:#fff;padding:7px 10px;border-radius:6px}
+  .live i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.2s steps(1) infinite}
+  @keyframes blink{50%{opacity:.2}}
+  @media (max-width:900px){.me-grid{grid-template-columns:minmax(0,1fr)}.play{width:72px;height:72px;margin:-36px 0 0 -36px}}
+</style>

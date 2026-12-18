@@ -1,0 +1,21 @@
+---
+import { topics } from '../data/site';
+const row = [...topics, ...topics];
+---
+<div class="ticker" aria-hidden="true">
+  <div class="band a"><div class="track">{row.map((t) => <span>{t}<i>●</i></span>)}{row.map((t) => <span>{t}<i>●</i></span>)}</div></div>
+  <div class="band b"><div class="track rev">{row.map((t, i) => <span class={i % 3 === 0 ? 'out' : ''}>{t}<i>✶</i></span>)}{row.map((t, i) => <span class={i % 3 === 0 ? 'out' : ''}>{t}<i>✶</i></span>)}</div></div>
+</div>
+<style>
+  .ticker{position:relative;height:clamp(150px,18vw,230px);overflow:hidden;margin-block:-30px}
+  .band{position:absolute;left:-5%;width:110%;padding-block:14px;overflow:hidden}
+  .a{top:22%;background:var(--red);transform:rotate(-3deg);z-index:2;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  .b{top:42%;background:var(--ink);transform:rotate(2.2deg)}
+  .track{display:flex;width:max-content;animation:mq 38s linear infinite}
+  .track.rev{animation-direction:reverse;animation-duration:46s}
+  .band span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-family:var(--display);text-transform:uppercase;font-size:clamp(28px,4vw,54px);line-height:1;color:#0b0909;white-space:nowrap}
+  .a span{color:#fff}
+  .band i{font-style:normal;font-size:.45em}
+  .b .out{color:transparent;-webkit-text-stroke:1.5px #0b0909}
+  @keyframes mq{to{transform:translateX(-50%)}}
+</style>

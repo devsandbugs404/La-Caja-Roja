@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lacajaroja.fm/sitemap-index.xml

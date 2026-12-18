@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Ticker from '../components/Ticker.astro';
+import Manifesto from '../components/Manifesto.astro';
+import Hosts from '../components/Hosts.astro';
+import Dial from '../components/Dial.astro';
+import Archive from '../components/Archive.astro';
+import Media from '../components/Media.astro';
+import Segments from '../components/Segments.astro';
+import BlogTeaser from '../components/BlogTeaser.astro';
+import Presets from '../components/Presets.astro';
+import { topics } from '../data/site';
+---
+<Base>
+  <Hero />
+  <Ticker />
+  <Manifesto />
+  <Hosts />
+  <Dial />
+  <Archive />
+  <Media />
+  <Segments />
+  <BlogTeaser />
+  <Presets />
+  <script type="application/json" id="topics" set:html={JSON.stringify(topics)}></script>
+</Base>
+<script>
+  import { initHero } from '../scripts/hero';
+  import { initManifesto, initHosts, initDial, initArchive, initFacades, initPresets } from '../scripts/sections';
+  const topics = JSON.parse(document.getElementById('topics')!.textContent || '[]');
+  initHero(topics);
+  initManifesto();
+  initHosts();
+  initDial();
+  initArchive();
+  initFacades();
+  initPresets();
+</script>

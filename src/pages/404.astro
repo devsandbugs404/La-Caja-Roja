@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Sin señal">
+  <section class="nf wrap">
+    <p class="label kicker">Error 404</p>
+    <h1 class="display">Sin<br /><span>señal.</span></h1>
+    <p>Esta frecuencia está vacía. Vuelve al dial principal.</p>
+    <a class="btn btn-red" href={base}>Volver a la caja <span class="dot">→</span></a>
+  </section>
+</Base>
+<style>
+  .nf{min-height:90vh;display:grid;align-content:center;gap:24px;padding-top:120px}
+  .nf h1{font-size:clamp(90px,18vw,260px);line-height:.85}
+  .nf h1 span{color:var(--red)}
+  .nf p{color:var(--muted)}
+  .nf .btn{justify-self:start}
+</style>

@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const date = post.data.date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<a class="pc" href={`${base}blog/${post.id}/`} data-hot="LEER">
+  <div class="pc-top"><span class="pc-tag">{post.data.tag}</span><span class="label">{date}</span></div>
+  <h3 class="display">{post.data.title}</h3>
+  <p>{post.data.description}</p>
+  <span class="pc-more">Leer <svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></span>
+</a>
+<style>
+  .pc{position:relative;display:flex;flex-direction:column;gap:16px;height:100%;min-height:340px;padding:28px;border-radius:24px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:transform .45s var(--ease),border-color .3s}
+  .pc::after{content:'';position:absolute;right:-60px;top:-60px;width:160px;height:160px;border-radius:24px;background:var(--red);transform:rotate(18deg) scale(.4);opacity:0;transition:transform .6s var(--ease),opacity .4s}
+  .pc:hover{transform:translateY(-6px);border-color:rgba(255,59,48,.4)}
+  .pc:hover::after{opacity:1;transform:rotate(28deg) scale(1)}
+  .pc-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}
+  .pc-tag{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:#fff;padding:6px 9px;border-radius:5px}
+  .pc h3{font-size:clamp(28px,2.6vw,38px);line-height:.98}
+  .pc p{color:var(--muted);font-size:15.5px}
+  .pc-more{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+</style>
